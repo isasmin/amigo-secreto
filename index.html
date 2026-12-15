@@ -3,66 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Amigo Secreto</title>
-
+<meta name="theme-color" content="#123d32">
+<title>Amigo Secreto de Natal</title>
 <style>
-:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#252525;background:#f7f5f0}
-*{box-sizing:border-box}body{margin:0;padding:28px 16px}.wrap{max-width:720px;margin:auto}
-header{margin:8px 0 24px}h1{font-size:30px;margin:0 0 6px}p{line-height:1.5;color:#555}
-.panel{background:white;border:1px solid #e8e3da;border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 3px 14px #00000008}
-label{display:block;font-weight:650;margin:14px 0 7px}
-input,textarea{width:100%;padding:12px;border:1px solid #d8d3ca;border-radius:9px;font:inherit;background:#fff}
-textarea{min-height:180px;resize:vertical}
-button{border:0;border-radius:9px;padding:12px 17px;font:inherit;font-weight:700;cursor:pointer;background:#5b4937;color:white}
-button.secondary{background:#eee9e1;color:#332b23}button:disabled{opacity:.5;cursor:not-allowed}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.notice{background:#fff7df;border:1px solid #efdfaa;padding:12px 14px;border-radius:10px;color:#5d4a1d;font-size:14px}
-.error{color:#a32626;font-weight:600}.hidden{display:none}
-.item{display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #eee;padding:12px 0}
-.item:first-child{border-top:0}.person{font-weight:650}.small{font-size:13px;color:#777}
-.result{background:#f4f1eb;padding:18px;border-radius:12px;margin-top:14px}
-a{color:#5b4937;overflow-wrap:anywhere}
-.copy{white-space:nowrap;padding:9px 12px;font-size:14px}
-footer{font-size:12px;color:#777;margin:20px 4px}
+:root{
+  --green:#123d32;--green2:#1e5a46;--red:#a8323a;--red2:#c94b50;
+  --gold:#e4bd70;--cream:#fffaf0;--ink:#26352d;--muted:#68756c;
+  --line:#eadfca;--shadow:0 16px 45px #102c2117;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;padding:30px 16px 42px;color:var(--ink);
+  font-family:ui-rounded,"Trebuchet MS",system-ui,-apple-system,sans-serif;
+  background:
+    radial-gradient(circle at 8% 8%,#e7f0e6 0 2px,transparent 3px),
+    radial-gradient(circle at 90% 15%,#ead8b6 0 2px,transparent 3px),
+    linear-gradient(145deg,#f1f5ec,#fff8ed 55%,#f7eee2);
+  background-size:42px 42px,58px 58px,auto;
+}
+.wrap{width:min(760px,100%);margin:0 auto}
+.top-decor{display:flex;justify-content:center;gap:14px;align-items:center;margin:0 auto 14px;color:var(--red);font-size:22px;letter-spacing:4px}
+.top-decor span:nth-child(2n){color:var(--green2)}
+header{text-align:center;margin:0 auto 24px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid #e8d4a8;border-radius:999px;background:#fff9e9;color:#80602d;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+h1{font-family:Georgia,serif;font-size:clamp(34px,7vw,52px);line-height:1.05;color:var(--green);margin:15px 0 8px}
+.subtitle{margin:0;color:#68766c;font-size:15px;line-height:1.6}
+.panel{
+  position:relative;background:rgba(255,253,247,.96);border:1px solid var(--line);
+  border-radius:24px;padding:clamp(20px,5vw,32px);margin:18px 0;box-shadow:var(--shadow);overflow:hidden
+}
+.panel:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--green),#3c7654,var(--gold),var(--red),var(--green))}
+.panel h2{font:700 25px Georgia,serif;color:var(--green);margin:4px 0 10px}
+.panel h3{font:700 20px Georgia,serif;color:var(--green);margin:26px 0 8px}
+.intro{color:var(--muted);line-height:1.55;margin:0 0 14px}
+.hint{display:flex;gap:11px;align-items:flex-start;background:#f2f5ec;border:1px solid #dce8d7;border-radius:14px;padding:13px 14px;color:#45604e;font-size:13px;line-height:1.5}
+.hint .symbol{font-size:20px;line-height:1}
+label{display:block;margin:18px 0 8px;font-size:14px;font-weight:800;color:#344b3d}
+input,textarea{
+  width:100%;padding:13px 14px;border:1.5px solid #dfd7c7;border-radius:12px;
+  background:#fffefa;color:var(--ink);font:inherit;outline:none;transition:.18s
+}
+input:focus,textarea:focus{border-color:#548368;box-shadow:0 0 0 3px #54836820}
+textarea{min-height:174px;resize:vertical;line-height:1.55}
+.field-note{font-size:12px;color:#8a8d7f;margin:7px 2px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+button{border:0;border-radius:12px;padding:13px 19px;font:800 14px inherit;cursor:pointer;transition:transform .15s,filter .15s}
+button:hover{filter:brightness(1.05);transform:translateY(-1px)}
+button:active{transform:translateY(0)}
+.primary{background:linear-gradient(135deg,var(--red),#8f2630);color:white;box-shadow:0 6px 14px #a8323a30}
+.secondary{background:#edf1e8;color:var(--green);border:1px solid #d9e3d4}
+.copy{background:var(--green);color:white;padding:10px 14px;white-space:nowrap;font-size:13px}
+.error{color:#a32626;font-weight:700;font-size:13px;margin:12px 0 0}
+.hidden{display:none!important}
+.success-head{text-align:center;padding:5px 0 10px}
+.success-head .big-icon{font-size:42px}
+.success-head h2{font-size:28px;margin:7px 0}
+.success-head p{margin:0;color:var(--muted);line-height:1.5}
+.private-box{background:#f6f3e9;border:1px dashed #d6c59f;border-radius:15px;padding:16px;margin-top:15px}
+.small{font-size:12px;color:#7d8278;line-height:1.5}
+.url{display:block;overflow-wrap:anywhere;font-size:13px;color:#47654f;margin:8px 0}
+.person-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-top:1px solid #eee6d8}
+.person-row:first-child{border-top:0}
+.person{font-weight:800;color:#354a3c}
+.row-caption{font-size:12px;color:#8a8d7f;margin-top:3px}
+.reveal-card{text-align:center;background:linear-gradient(145deg,#f5f7ed,#fff7e9);border:1px solid #e5dcc8;border-radius:20px;padding:28px 18px;margin-top:16px}
+.reveal-card .greeting{font:700 clamp(23px,5vw,32px) Georgia,serif;color:var(--green);line-height:1.35}
+.reveal-card .recipient{font:700 clamp(30px,7vw,43px) Georgia,serif;color:var(--red);margin-top:8px;overflow-wrap:anywhere}
+.reveal-note{color:#778075;font-size:13px;margin-top:15px}
+.footer{text-align:center;color:#7f887e;font-size:12px;line-height:1.6;padding:10px 12px}
+.footer .holly{font-size:20px;letter-spacing:6px;margin-bottom:6px}
+.confetti{color:var(--gold)}
+@media(max-width:480px){body{padding:22px 12px 32px}.panel{border-radius:19px}.person-row{align-items:flex-start}.copy{padding:9px 11px}}
 </style>
-
 </head>
 <body>
 <div class="wrap">
-<header>
+  <div class="top-decor" aria-hidden="true"><span>✦</span><span>❄</span><span>✧</span><span>❄</span><span>✦</span></div>
+  <header>
+    <div class="eyebrow">🎄 Especial de Natal</div>
+    <h1>Amigo Secreto</h1>
+    <p class="subtitle">Uma surpresa, muitos sorrisos e a magia de presentear. ❤️</p>
+  </header>
 
-<h1>Amigo Secreto</h1>
-<p>Cadastre os participantes, faça o sorteio e compartilhe cada link individual pelo WhatsApp.</p>
-</header>
+  <section class="panel" id="setup">
+    <h2>Vamos organizar o sorteio?</h2>
+    <p class="intro">Coloque os nomes, faça o sorteio e prepare os links individuais para compartilhar.</p>
+    <div class="hint"><span class="symbol">🎁</span><span>Escreva <b>um participante por linha</b>. Inclua seu próprio nome na lista para participar também.</span></div>
+    <label for="organizer">Seu nome (organizador)</label>
+    <input id="organizer" autocomplete="name" placeholder="Ex.: Ana">
+    <label for="people">Quem vai participar?</label>
+    <textarea id="people" placeholder="Ana&#10;Bruno&#10;Carla&#10;Diego"></textarea>
+    <div class="field-note">É necessário ter pelo menos 2 participantes e não repetir nomes.</div>
+    <div class="actions"><button class="primary" id="draw">🎄 Fazer o sorteio</button></div>
+    <p id="error" class="error" role="alert"></p>
+  </section>
 
-<section class="panel" id="setup">
+  <section class="panel hidden" id="output">
+    <div class="success-head"><div class="big-icon">🎅🏻</div><h2>O sorteio está pronto!</h2><p>Agora é só compartilhar cada link com a pessoa certa.</p></div>
+    <div class="hint"><span class="symbol">🔒</span><span>Envie cada link somente ao participante indicado. Não abra os links dos outros se quiser manter a surpresa.</span></div>
+    <div class="private-box" id="myResult"></div>
+    <h3>🎁 Links dos participantes</h3>
+    <p class="small">Copie o link da pessoa e envie pelo WhatsApp. O nome de quem ela tirou não aparece nesta lista.</p>
+    <div id="links"></div>
+    <div class="actions"><button class="secondary" id="restart">↻ Fazer outro sorteio</button></div>
+  </section>
 
-<div class="notice">Digite um participante por linha. O nome de quem está organizando também deve estar na lista.</div>
+  <section class="panel hidden" id="reveal">
+    <div class="success-head"><div class="big-icon">🎁</div><h2>Uma surpresa de Natal!</h2><p>Chegou a hora de descobrir seu amigo secreto.</p></div>
+    <div class="reveal-card">
+      <div class="greeting" id="greeting"></div>
+      <div class="recipient" id="revealed"></div>
+      <div class="reveal-note">✨ Que seja um Natal cheio de carinho! ✨</div>
+    </div>
+  </section>
 
-<label for="organizer">Seu nome (organizador)</label>
-<input id="organizer" autocomplete="name" placeholder="Ex.: Ana">
-
-<label for="people">Participantes</label>
-<textarea id="people" placeholder="Ana&#10;Bruno&#10;Carla&#10;Diego"></textarea>
-<div class="actions"><button id="draw">Realizar sorteio</button></div>
-<p id="error" class="error" role="alert"></p>
-</section>
-
-<section class="panel hidden" id="output">
-<h2>Sorteio realizado!</h2>
-<div class="notice">Não abra os links dos outros participantes. Copie cada link e envie somente à pessoa indicada. O link revela o resultado quando for aberto.</div>
-<div class="result" id="myResult"></div>
-<h3>Links para compartilhar</h3>
-<p class="small">Cada linha identifica quem deve receber o link. O nome de quem essa pessoa tirou não aparece nesta lista.</p>
-<div id="links"></div>
-<div class="actions"><button class="secondary" id="restart">Novo sorteio</button></div>
-</section>
-<section class="panel hidden" id="reveal">
-<h2>Seu amigo secreto</h2>
-<p>Este link foi criado para revelar um único resultado.</p>
-<div class="result"><div class="small">Você tirou:</div><div id="revealed" style="font-size:25px;font-weight:750;margin-top:5px"></div></div>
-</section>
-<footer>Para os links abrirem em outros celulares, publique este arquivo em um endereço HTTPS (por exemplo, GitHub Pages). Links gerados enquanto o arquivo estiver aberto localmente não funcionarão em outros aparelhos.</footer>
+  <div class="footer"><div class="holly">🌿 🔴 🌿 🔴 🌿</div>Feito para compartilhar a alegria do Natal.<br>Boas festas! ✨</div>
 </div>
 <script>
 const $ = id => document.getElementById(id);
@@ -71,36 +126,40 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 function makeDerangement(names){
   for(let tries=0;tries<100000;tries++){
     const recipients=shuffle([...names]);
-    if(recipients.every((n,i)=>norm(n)!==norm(names[i]))) return recipients;
+    if(recipients.every((n,i)=>norm(n)!==norm(names[i])))return recipients;
   }
   throw new Error('Não foi possível concluir o sorteio. Tente novamente.');
 }
-function baseUrl(){
-  return location.href.split('#')[0];
-}
-function encodeResult(name){
-  const bytes=new TextEncoder().encode(name);
-  let binary=''; bytes.forEach(b=>binary+=String.fromCharCode(b));
+function baseUrl(){return location.href.split('#')[0]}
+function encodeResult(person,recipient){
+  const bytes=new TextEncoder().encode(JSON.stringify({person,recipient}));
+  let binary='';bytes.forEach(b=>binary+=String.fromCharCode(b));
   return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
 function decodeResult(token){
   let s=token.replace(/-/g,'+').replace(/_/g,'/');
   while(s.length%4)s+='=';
-  const binary=atob(s);
-  const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
-  return new TextDecoder().decode(bytes);
+  const binary=atob(s),bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+  return JSON.parse(new TextDecoder().decode(bytes));
 }
 function copyText(text,button){
   const old=button.textContent;
-  const done=()=>{button.textContent='Copiado!';setTimeout(()=>button.textContent=old,1400)};
-  if(navigator.clipboard && location.protocol==='https:') navigator.clipboard.writeText(text).then(done).catch(()=>window.prompt('Copie o link:',text));
+  const done=()=>{button.textContent='Copiado! ✓';setTimeout(()=>button.textContent=old,1500)};
+  if(navigator.clipboard&&location.protocol==='https:')navigator.clipboard.writeText(text).then(done).catch(()=>window.prompt('Copie o link:',text));
   else window.prompt('Copie o link:',text);
 }
 function showReveal(){
   const token=location.hash.startsWith('#r=')?location.hash.slice(3):'';
   if(!token)return false;
-  try{$('revealed').textContent=decodeResult(token);$('setup').classList.add('hidden');$('output').classList.add('hidden');$('reveal').classList.remove('hidden');return true}
-  catch(e){$('revealed').textContent='Link inválido.';$('setup').classList.add('hidden');$('reveal').classList.remove('hidden');return true}
+  try{
+    const result=decodeResult(token);
+    $('greeting').textContent=result.person+', você tirou';
+    $('revealed').textContent=result.recipient+'! ❤️';
+    $('setup').classList.add('hidden');$('output').classList.add('hidden');$('reveal').classList.remove('hidden');return true;
+  }catch(e){
+    $('greeting').textContent='Ops!';$('revealed').textContent='Este link não é válido.';
+    $('setup').classList.add('hidden');$('reveal').classList.remove('hidden');return true;
+  }
 }
 $('draw').addEventListener('click',()=>{
   $('error').textContent='';
@@ -109,24 +168,28 @@ $('draw').addEventListener('click',()=>{
   const seen=new Set();
   for(const n of names){const k=norm(n);if(seen.has(k)){$('error').textContent='Há nomes repetidos. Diferencie os participantes.';return}seen.add(k)}
   if(names.length<2){$('error').textContent='Informe pelo menos duas pessoas.';return}
-  if(!organizer || !seen.has(norm(organizer))){$('error').textContent='Seu nome precisa estar na lista de participantes.';return}
+  if(!organizer||!seen.has(norm(organizer))){$('error').textContent='Seu nome precisa estar na lista de participantes.';return}
   try{
     const assigned=makeDerangement(names);
     const entries=names.map((person,i)=>({person,recipient:assigned[i]}));
     const mine=entries.find(x=>norm(x.person)===norm(organizer));
-    const ownUrl=baseUrl()+'#r='+encodeResult(mine.recipient);
-    $('myResult').innerHTML='<div class="small">Seu link pessoal</div><div style="font-weight:700;margin:5px 0 10px">Envie este link para você mesma ou guarde-o:</div><a id="ownLink" href="'+ownUrl.replace(/&/g,'&amp;')+'"></a><div class="actions"><button class="copy" id="copyMine">Copiar meu link</button></div>';
-    $('ownLink').textContent=ownUrl;
-    $('copyMine').addEventListener('click',()=>copyText(ownUrl,$('copyMine')));
-    $('links').innerHTML='';
+    const ownUrl=baseUrl()+'#r='+encodeResult(mine.person,mine.recipient);
+    $('myResult').replaceChildren();
+    const mineTitle=document.createElement('div');mineTitle.className='person';mineTitle.textContent='Seu link pessoal';
+    const mineHint=document.createElement('div');mineHint.className='small';mineHint.textContent='Guarde este link para revelar seu próprio resultado:';
+    const mineLink=document.createElement('a');mineLink.className='url';mineLink.href=ownUrl;mineLink.textContent=ownUrl;
+    const mineButton=document.createElement('button');mineButton.className='copy';mineButton.textContent='Copiar meu link';
+    mineButton.addEventListener('click',()=>copyText(ownUrl,mineButton));
+    $('myResult').append(mineTitle,mineHint,mineLink,mineButton);
+    $('links').replaceChildren();
     for(const entry of entries){
       if(norm(entry.person)===norm(organizer))continue;
-      const url=baseUrl()+'#r='+encodeResult(entry.recipient);
-      const row=document.createElement('div');row.className='item';
-      const left=document.createElement('div');
-      const person=document.createElement('div');person.className='person';person.textContent=entry.person;
-      const sub=document.createElement('div');sub.className='small';sub.textContent='Link individual';
-      left.append(person,sub);
+      const url=baseUrl()+'#r='+encodeResult(entry.person,entry.recipient);
+      const row=document.createElement('div');row.className='person-row';
+      const left=document.createElement('div'),person=document.createElement('div'),caption=document.createElement('div');
+      person.className='person';person.textContent=entry.person;
+      caption.className='row-caption';caption.textContent='Link individual';
+      left.append(person,caption);
       const btn=document.createElement('button');btn.className='copy';btn.textContent='Copiar link';
       btn.addEventListener('click',()=>copyText(url,btn));
       row.append(left,btn);$('links').append(row);
@@ -135,7 +198,7 @@ $('draw').addEventListener('click',()=>{
   }catch(e){$('error').textContent=e.message}
 });
 $('restart').addEventListener('click',()=>{location.hash='';$('output').classList.add('hidden');$('setup').classList.remove('hidden')});
-if(!showReveal()){$('reveal').classList.add('hidden')}
+if(!showReveal())$('reveal').classList.add('hidden');
 </script>
 </body>
 </html>
